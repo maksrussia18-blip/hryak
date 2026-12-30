@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#08080c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>ХРЯК</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:slnt,wght@-10..0,100..900&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --bg: #08080c;
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.55);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --radius: 34px;
+      --app-max: 430px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      overflow: hidden;
+      overscroll-behavior: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      touch-action: pan-y;
+    }
+
+    img, svg, a, button, div, span, p, h1, h2 { -webkit-user-drag: none; user-select: none; }
+    img { pointer-events: none; }
+
+    #app {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* ===== Фон ===== */
+    .bg-image {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image: url('img/фон.png');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      opacity: 0.55;
+      filter: saturate(120%);
+      animation: bgFloat 8s ease-in-out infinite alternate;
+    }
+    .bg-image::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(120% 80% at 50% 0%, rgba(8,8,12,0) 0%, rgba(8,8,12,.55) 60%, rgba(8,8,12,.95) 100%),
+        linear-gradient(180deg, rgba(8,8,12,.25) 0%, rgba(8,8,12,.9) 70%, #08080c 100%);
+    }
+    @keyframes bgFloat {
+      0% { transform: scale(1) translate3d(0,0,0); }
+      100% { transform: scale(1.06) translate3d(0,-1.5%,0); }
+    }
+
+    /* ===== Телефонная колонка ===== */
+    .phone {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: var(--app-max);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    /* ===== Liquid Glass шапка ===== */
+    .glass-header {
+      position: absolute;
+      top: calc(var(--safe-top) + 14px);
+      left: 22px;
+      right: 22px;
+      height: 62px;
+      z-index: 50;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      border-radius: 32px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.14);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.18), inset 0 -2px 8px rgba(0,0,0,.25);
+      corner-shape: squircle;
+      opacity: 0;
+      transform: translateY(-12px);
+      pointer-events: none;
+      transition: opacity .3s ease, transform .3s ease;
+      cursor: pointer;
+    }
+    .glass-header.visible { opacity: 1; transform: translateY(0); pointer-events: auto; }
+    .gh-left { display: flex; align-items: center; gap: 10px; }
+    .gh-logo { width: 38px; height: 38px; object-fit: contain; }
+    .gh-title {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -.02em;
+      background: linear-gradient(100deg,#ffb37a 0%,#ff8a4c 38%,#b8a6ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+    .gh-balance {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 16px;
+      font-weight: 900;
+      color: #ffcc66;
+    }
+    .gh-balance img { width: 22px; height: 22px; }
+
+    /* ===== Экраны ===== */
+    .screens {
+      position: relative;
+      z-index: 1;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .screen {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      padding: 24px 22px calc(var(--safe-bottom) + 40px);
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      transition: transform .42s cubic-bezier(.4,0,.2,1), opacity .42s ease;
+    }
+    .screen::-webkit-scrollbar { display: none; }
+
+    #login, #home, #members, #market, #bank, #profile, #itemPage {
+      transform: translateX(100%);
+      opacity: 0;
+    }
+    #login.active, #home.active, #members.active, #market.active, #bank.active, #profile.active, #itemPage.active {
+      transform: translateX(0);
+      opacity: 1;
+    }
+
+    #home { background: transparent; }
+
+    #members::before,
+    #market::before,
+    #bank::before,
+    #profile::before,
+    #itemPage::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    #members::before { background: linear-gradient(180deg, rgba(90,95,110,.32) 0%, rgba(8,8,12,0) 65%); }
+    #market::before  { background: linear-gradient(180deg, rgba(90,70,160,.28) 0%, rgba(8,8,12,0) 65%); }
+    #profile::before { background: linear-gradient(180deg, rgba(70,80,110,.35) 0%, rgba(8,8,12,0) 65%); }
+    #itemPage::before{ background: linear-gradient(180deg, rgba(100,70,150,.35) 0%, rgba(8,8,12,0) 65%); }
+
+    #bank::before {
+      background:
+        radial-gradient(90% 60% at 20% 10%, rgba(74,222,128,.22) 0%, rgba(74,222,128,0) 60%),
+        radial-gradient(80% 55% at 85% 20%, rgba(96,165,250,.20) 0%, rgba(96,165,250,0) 60%),
+        radial-gradient(80% 50% at 50% 100%, rgba(250,204,21,.16) 0%, rgba(250,204,21,0) 60%),
+        linear-gradient(180deg, rgba(20,90,55,.32) 0%, rgba(8,8,12,0) 70%);
+    }
+
+    /* ===== Логин ===== */
+    #login {
+      background: radial-gradient(120% 80% at 50% 0%, #1a1426 0%, #08080c 60%);
+      justify-content: center;
+    }
+    .login-box { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+    .login-title {
+      font-size: 44px;
+      font-weight: 900;
+      line-height: .95;
+      letter-spacing: -.03em;
+      background: linear-gradient(100deg,#ffb37a 0%,#ff8a4c 38%,#b8a6ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      margin-bottom: 4px;
+    }
+    .login-sub {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+    .field {
+      width: 100%;
+      padding: 16px 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.1);
+      background: rgba(255,255,255,.05);
+      color: #fff;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      outline: none;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      corner-shape: squircle;
+    }
+    .field::placeholder { color: rgba(255,255,255,.35); }
+    .field:focus { border-color: rgba(255,180,120,.5); }
+    .login-error { font-size: 13px; color: #ff6b6b; font-weight: 600; min-height: 18px; }
+
+    /* ===== Главная ===== */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 14vh;
+      margin-bottom: 26px;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) .2s forwards;
+    }
+    .hero-img {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      flex-shrink: 0;
+      transform: rotate(-6deg);
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,.45));
+      animation: floaty 4.5s ease-in-out infinite;
+    }
+    @keyframes floaty {
+      0%,100% { transform: rotate(-6deg) translateY(0); }
+      50% { transform: rotate(-4deg) translateY(-6px); }
+    }
+    .hero-text { transform: rotate(-4deg); transform-origin: left center; }
+    .hero-title {
+      font-size: 56px;
+      line-height: .92;
+      font-weight: 900;
+      letter-spacing: -.03em;
+      background: linear-gradient(100deg,#ffb37a 0%,#ff8a4c 38%,#b8a6ff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      white-space: nowrap;
+      animation: shimmer 5s ease-in-out infinite;
+      background-size: 200% 100%;
+    }
+    @keyframes shimmer {
+      0%,100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    .home-balance {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 20px 12px 54px;
+      margin-bottom: 22px;
+      border-radius: 22px;
+      background: rgba(255,204,102,.12);
+      border: 1px solid rgba(255,204,102,.25);
+      font-size: 18px;
+      font-weight: 900;
+      color: #ffcc66;
+      corner-shape: squircle;
+      width: fit-content;
+      min-height: 52px;
+    }
+    .home-balance .coin {
+      position: absolute;
+      left: -14px;
+      top: 50%;
+      width: 62px;
+      height: 62px;
+      transform: translateY(-50%) rotate(-12deg);
+      filter: drop-shadow(0 8px 18px rgba(0,0,0,.4));
+      animation: coinFloat 3.5s ease-in-out infinite;
+    }
+    @keyframes coinFloat {
+      0%,100% { transform: translateY(-50%) rotate(-12deg); }
+      50% { transform: translateY(-62%) rotate(-8deg); }
+    }
+
+    /* ===== Кнопки ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 18px 20px;
+      border-radius: var(--radius);
+      border: none;
+      font-family: inherit;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: .04em;
+      color: #0a0a0f;
+      background: linear-gradient(135deg,#ffb37a 0%,#ff8a4c 50%,#b8a6ff 100%);
+      box-shadow: 0 10px 30px rgba(255,138,76,.28), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 6px rgba(0,0,0,.15);
+      cursor: pointer;
+      corner-shape: squircle;
+      transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+      text-decoration: none;
+    }
+    .btn:active { transform: scale(.97); filter: brightness(.95); box-shadow: 0 6px 18px rgba(255,138,76,.22); }
+    .btn.ghost {
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: none;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      margin-top: 14px;
+    }
+    .btn.small { padding: 14px 16px; font-size: 15px; border-radius: 22px; }
+    .btn.green {
+      background: linear-gradient(135deg,#4ade80 0%,#22c55e 100%);
+      color: #052e16;
+    }
+    .btn.owner {
+      width: auto;
+      padding: 10px 16px;
+      font-size: 13px;
+      border-radius: 18px;
+      margin: 16px auto 0;
+      display: flex;
+      background: rgba(255,255,255,.06);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.1);
+      box-shadow: none;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .btn.owner:active { transform: scale(.96); }
+
+    /* ===== Заголовки ===== */
+    .screen-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 82px;
+      margin-bottom: 22px;
+    }
+    .screen-header h2 {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -.01em;
+    }
+    .back-btn {
+      padding: 10px 16px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.08);
+      border: 1px solid rgba(255,255,255,.1);
+      color: #fff;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      corner-shape: squircle;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+    .back-btn:active { transform: scale(.95); }
+
+    /* ===== Участники ===== */
+    .member {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px;
+      margin-bottom: 14px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05), inset 0 -3px 12px rgba(0,0,0,.3);
+      corner-shape: squircle;
+      transition: transform .18s ease, background .18s ease;
+      cursor: pointer;
+    }
+    .member:active { transform: scale(.985); background: rgba(255,255,255,.07); }
+    .member .name {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: -.01em;
+    }
+    .member .meta { text-align: right; }
+    .member .role-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .member .owner {
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .grad-text {
+      display: inline-block;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    /* ===== Профиль ===== */
+    .profile-card {
+      padding: 26px 22px;
+      border-radius: var(--radius);
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(18px) saturate(150%);
+      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      box-shadow: 0 14px 44px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.06);
+      corner-shape: squircle;
+    }
+    .profile-card .p-name {
+      font-size: 34px;
+      font-weight: 900;
+      margin-bottom: 4px;
+      letter-spacing: -.02em;
+    }
+    .profile-card .p-nick {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+    .profile-card .p-role-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+    .profile-card .p-owner {
+      font-size: 20px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+    .profile-card .p-info {
+      margin-top: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .profile-card .p-balance {
+      margin-top: 18px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: rgba(255,204,102,.12);
+      border: 1px solid rgba(255,204,102,.25);
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffcc66;
+    }
+    .profile-card .p-balance img { width: 18px; height: 18px; }
+
+    /* ===== Магазин ===== */
+    .market-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      align-items: stretch;
+    }
+    .product {
+      display: flex;
+      flex-direction: column;
+      border-radius: 26px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
+      corner-shape: squircle;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease;
+    }
+    .product:active { transform: scale(.97); background: rgba(255,255,255,.07); }
+    .product-img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      background: rgba(255,255,255,.06);
+      display: block;
+    }
+    .product-body {
+      padding: 12px 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+    .product-title {
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1.15;
+      word-break: break-word;
+    }
+    .product-desc {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 500;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+    .product-price {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 15px;
+      font-weight: 900;
+      color: #ffcc66;
+      margin-top: auto;
+      padding-top: 6px;
+    }
+    .product-price img { width: 16px; height: 16px; }
+    .product-status {
+      font-size: 11px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+    .product-status.ok { color: #4ade80; }
+    .product-status.no { color: #ff6b6b; }
+
+    .item-wrap { animation: iosOpen .38s cubic-bezier(.2,.8,.2,1) forwards; }
+
+    /* ===== Банк ===== */
+    .bank-hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 20px 30px;
+      margin-bottom: 18px;
+      border-radius: var(--radius);
+      background: rgba(34,197,94,.10);
+      border: 1px solid rgba(34,197,94,.28);
+      corner-shape: squircle;
+      text-align: center;
+      animation: bankPulse 4s ease-in-out infinite;
+      overflow: hidden;
+    }
+    @keyframes bankPulse {
+      0%,100% { box-shadow: 0 0 0 rgba(34,197,94,0), inset 0 1px 0 rgba(255,255,255,.06); }
+      50% { box-shadow: 0 0 40px rgba(34,197,94,.18), inset 0 1px 0 rgba(255,255,255,.06); }
+    }
+    .bank-hero .bb-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,.6);
+      margin-bottom: 12px;
+    }
+    .bank-balance-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+    .bank-balance-row .coin-big {
+      width: 72px;
+      height: 72px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 24px rgba(0,0,0,.45));
+      animation: coinBigFloat 4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+    @keyframes coinBigFloat {
+      0%,100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-8px) rotate(-2deg); }
+    }
+    .bank-balance-row .bb-num {
+      font-size: 72px;
+      font-weight: 900;
+      line-height: .95;
+      letter-spacing: -.03em;
+      color: #4ade80;
+      word-break: break-all;
+      max-width: 200px;
+    }
+    .bank-balance-row .bb-num.small { font-size: 48px; }
+    .bank-balance-row .bb-num.tiny { font-size: 32px; }
+    .bank-hero .bb-currency {
+      font-size: 15px;
+      font-weight: 900;
+      letter-spacing: .18em;
+      color: rgba(74,222,128,.85);
+      margin-top: 8px;
+    }
+    .bank-rate {
+      padding: 16px;
+      margin-bottom: 16px;
+      border-radius: 22px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.06);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+      corner-shape: squircle;
+      text-align: center;
+    }
+    .bank-rate b { color: #4ade80; font-weight: 900; }
+    .bank-note {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      font-weight: 500;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    /* ===== Подсказки ===== */
+    .hint {
+      margin-top: 22px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      background: rgba(255,255,255,.04);
+      border: 1px dashed rgba(255,255,255,.12);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--muted);
+      font-weight: 500;
+      corner-shape: squircle;
+    }
+    .hint b { color: #fff; font-weight: 800; }
+
+    /* ===== iOS-эффект ===== */
+    @keyframes iosOpen {
+      0% { opacity: 0; transform: scale(.88) translateY(20px); border-radius: 34px; }
+      100% { opacity: 1; transform: scale(1) translateY(0); border-radius: 0; }
+    }
+    #profile.active .profile-wrap,
+    #itemPage.active .item-wrap { animation: iosOpen .38s cubic-bezier(.2,.8,.2,1) forwards; }
+
+    @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
+
+    @media (min-width: 500px) {
+      .phone { max-width: var(--app-max); }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app">
+    <div class="bg-image"></div>
+
+    <div class="phone">
+      <!-- Liquid Glass шапка -->
+      <div class="glass-header" id="glassHeader">
+        <div class="gh-left">
+          <img class="gh-logo" src="img/хряк.png" alt="ХРЯК" />
+          <span class="gh-title">ХРЯК</span>
+        </div>
+        <div class="gh-balance">
+          <img src="img/хк.png" alt="ХК" />
+          <span id="headerBalance">0</span>
+        </div>
+      </div>
+
+      <div class="screens">
+        <!-- ЛОГИН -->
+        <section class="screen active" id="login">
+          <div class="login-box">
+            <div class="login-title">ХРЯК</div>
+            <div class="login-sub">Вход в приложение</div>
+            <input class="field" id="loginNick" type="text" placeholder="Ник" autocomplete="off" />
+            <input class="field" id="loginPass" type="password" placeholder="Пароль" autocomplete="off" />
+            <div class="login-error" id="loginError"></div>
+            <button class="btn" id="loginBtn" type="button">ВОЙТИ</button>
+            <a class="btn owner" href="https://max.ru/u/f9LHodD0cOIlVvAVqjGqDtYb6D9aUvsd3F3Tl3Hsry83RNMwDJaNxude4D0" target="_blank" rel="noopener">СВЯЗАТЬСЯ С АДМИНИСТРАТОРОМ</a>
+            <div class="hint">Регистрация только через администратора. Если не знаешь ник или пароль — напиши ему.</div>
+          </div>
+        </section>
+
+        <!-- ГЛАВНАЯ -->
+        <section class="screen" id="home">
+          <div class="hero">
+            <img class="hero-img" src="img/хряк.png" alt="ХРЯК" />
+            <div class="hero-text"><div class="hero-title">ХРЯК</div></div>
+          </div>
+
+          <div class="home-balance">
+            <img class="coin" src="img/хк.png" alt="ХК" />
+            <span id="homeBalance">0</span> ХК
+          </div>
+
+          <button class="btn" id="openMembers" type="button">УЧАСТНИКИ</button>
+          <button class="btn ghost" id="openMarket" type="button">МАГАЗИН</button>
+          <button class="btn ghost" id="openBank" type="button">ХРЯК БАНК</button>
+
+          <div class="hint">
+            <b>Подсказка:</b> назад — свайп вправо или тап по шапке. Выйти из аккаунта — кнопка ниже.
+          </div>
+          <button class="btn ghost small" id="logoutBtn" type="button" style="margin-top:10px;">ВЫЙТИ ИЗ АККАУНТА</button>
+        </section>
+
+        <!-- УЧАСТНИКИ -->
+        <section class="screen" id="members">
+          <div class="screen-header">
+            <h2>Участники</h2>
+            <button class="back-btn" data-back="home" type="button">Назад</button>
+          </div>
+          <div id="membersList"></div>
+          <div class="hint">
+            <b>Подсказка:</b> нажми на участника, чтобы открыть его профиль.
+          </div>
+        </section>
+
+        <!-- ПРОФИЛЬ -->
+        <section class="screen" id="profile">
+          <div class="screen-header">
+            <h2>Профиль</h2>
+            <button class="back-btn" data-back="members" type="button">Назад</button>
+          </div>
+          <div class="profile-wrap"><div class="profile-card" id="profileCard"></div></div>
+        </section>
+
+        <!-- МАГАЗИН -->
+        <section class="screen" id="market">
+          <div class="screen-header">
+            <h2>Магазин</h2>
+            <button class="back-btn" data-back="home" type="button">Назад</button>
+          </div>
+          <div class="market-grid" id="marketList"></div>
+          <div class="hint">
+            <b>Подсказка:</b> хочешь продать свой предмет — напиши владельцу, он добавит его в магазин.
+          </div>
+        </section>
+
+        <!-- ТОВАР -->
+        <section class="screen" id="itemPage">
+          <div class="screen-header">
+            <h2>Товар</h2>
+            <button class="back-btn" data-back="market" type="button">Назад</button>
+          </div>
+          <div class="item-wrap"><div class="profile-card" id="itemCard"></div></div>
+        </section>
+
+        <!-- БАНК -->
+        <section class="screen" id="bank">
+          <div class="screen-header">
+            <h2>ХРЯК БАНК</h2>
+            <button class="back-btn" data-back="home" type="button">Назад</button>
+          </div>
+
+          <div class="bank-hero">
+            <div class="bb-label">Баланс</div>
+            <div class="bank-balance-row">
+              <img class="coin-big" src="img/хк.png" alt="ХК" />
+              <div class="bb-num"><span id="bankBalance">0</span></div>
+            </div>
+            <div class="bb-currency">ХРЯК КОИНС</div>
+          </div>
+
+          <div class="bank-rate">
+            Курс: <b>1 ₽ = 0,50 ХК</b>
+          </div>
+
+          <a class="btn owner green" href="https://max.ru/u/f9LHodD0cOIlVvAVqjGqDtYb6D9aUvsd3F3Tl3Hsry83RNMwDJaNxude4D0" target="_blank" rel="noopener">СВЯЗАТЬСЯ С ВЛАДЕЛЬЦЕМ</a>
+
+          <div class="bank-note">
+            Пополнение ХК — только через владельца. Напиши ему в MAX, укажи сумму в рублях и ник.
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ============================================================
+       УЧАСТНИКИ
+       nick       — уникальный логин (регистрозависимый)
+       password   — пароль (скрыт)
+       name       — имя
+       owner      — статус (красится ownerColor)
+       ownerColor — цвет или CSS-градиент для статуса
+       info       — описание
+       balance    — ХК (стартует с 0, меняется только в коде)
+       ============================================================ */
+    const members = [
+      {
+        nick: "max",
+        password: "1234",
+        name: "Максим",
+        owner: "Владелец",
+        ownerColor: "linear-gradient(135deg,#ffaa00 0%,#ff7300 100%)",
+        info: "Любит скорость и порядок.",
+        balance: 0
+      },
+      {
+        nick: "mars",
+        password: "1234",
+        name: "Марсель",
+        owner: "Владелец",
+        ownerColor: "linear-gradient(135deg,#ffaa00 0%,#ff7300 100%)",
+        info: "Спокойный и надёжный.",
+        balance: 0
+      },
+      {
+        nick: "misha",
+        password: "1234",
+        name: "Миша",
+        owner: "Владелец",
+        ownerColor: "linear-gradient(135deg,#ffaa00 0%,#ff7300 100%)",
+        info: "Технический человек.",
+        balance: 0
+      }
+    ];
+
+    /* ============================================================
+       ТОВАРЫ
+       ============================================================ */
+    const items = [
+      {
+        title: "Тест",
+        desc: "Тестовый предмет",
+        price: 1000000,
+        images: ["img/хряк.png"]
+      }
+    ];
+
+    const OWNER_URL = "https://max.ru/u/f9LHodD0cOIlVvAVqjGqDtYb6D9aUvsd3F3Tl3Hsry83RNMwDJaNxude4D0";
+
+    /* ===== Запреты зума/выделения ===== */
+    document.addEventListener('gesturestart', e => e.preventDefault());
+    document.addEventListener('gesturechange', e => e.preventDefault());
+    document.addEventListener('gestureend', e => e.preventDefault());
+
+    let lastTouchEnd = 0;
+    document.addEventListener('touchend', e => {
+      const now = Date.now();
+      if (now - lastTouchEnd <= 300) e.preventDefault();
+      lastTouchEnd = now;
+    }, { passive: false });
+
+    document.addEventListener('touchmove', e => {
+      if (e.touches.length > 1) e.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener('wheel', e => {
+      if (e.ctrlKey) e.preventDefault();
+    }, { passive: false });
+
+    document.addEventListener('contextmenu', e => e.preventDefault());
+
+    document.addEventListener('keydown', e => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') e.preventDefault();
+    });
+
+    /* ===== Элементы ===== */
+    const screens = {
+      login: document.getElementById('login'),
+      home: document.getElementById('home'),
+      members: document.getElementById('members'),
+      market: document.getElementById('market'),
+      bank: document.getElementById('bank'),
+      profile: document.getElementById('profile'),
+      itemPage: document.getElementById('itemPage')
+    };
+    const glassHeader = document.getElementById('glassHeader');
+
+    let currentUser = null;
+
+    function showScreen(name, showHeader = true) {
+      Object.values(screens).forEach(s => s.classList.remove('active'));
+      screens[name].classList.add('active');
+      glassHeader.classList.toggle('visible', showHeader);
+    }
+
+    /* ===== Сокращение чисел ===== */
+    const SUFFIXES = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc"];
+    function formatShort(n) {
+      if (n < 1000) return String(n);
+      let tier = 0;
+      let value = n;
+      while (value >= 1000 && tier < SUFFIXES.length - 1) {
+        value /= 1000;
+        tier++;
+      }
+      const rounded = value >= 100 ? Math.round(value) : (value >= 10 ? Math.round(value * 10) / 10 : Math.round(value * 100) / 100);
+      return rounded + SUFFIXES[tier];
+    }
+
+    function updateBalances() {
+      if (!currentUser) return;
+      document.getElementById('headerBalance').textContent = formatShort(currentUser.balance);
+      document.getElementById('homeBalance').textContent = formatShort(currentUser.balance);
+
+      const bankEl = document.getElementById('bankBalance');
+      bankEl.textContent = String(currentUser.balance);
+      const numEl = bankEl.parentElement;
+      numEl.classList.remove('small', 'tiny');
+      if (String(currentUser.balance).length > 9) numEl.classList.add('tiny');
+      else if (String(currentUser.balance).length > 6) numEl.classList.add('small');
+    }
+
+    /* ===== Логин (ник строго регистрозависимый) ===== */
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      const nick = document.getElementById('loginNick').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      const err = document.getElementById('loginError');
+
+      const user = members.find(m => m.nick === nick && m.password === pass);
+
+      if (!user) {
+        err.textContent = 'Неверный ник или пароль';
+        return;
+      }
+      err.textContent = '';
+      currentUser = user;
+      updateBalances();
+      showScreen('home', false);
+    });
+
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      currentUser = null;
+      document.getElementById('loginNick').value = '';
+      document.getElementById('loginPass').value = '';
+      showScreen('login', false);
+    });
+
+    /* ===== Участники ===== */
+    const membersList = document.getElementById('membersList');
+
+    function renderOwner(color, text) {
+      const isGrad = color && color.includes('gradient');
+      if (isGrad) {
+        return `<span class="grad-text" style="background-image:${color};">${text}</span>`;
+      }
+      return `<span style="color:${color || '#ffaa00'};">${text}</span>`;
+    }
+
+    members.forEach((m, i) => {
+      const el = document.createElement('div');
+      el.className = 'member';
+      el.innerHTML = `
+        <div class="name">${m.name}</div>
+        <div class="meta">
+          <div class="role-label">Должность</div>
+          <div class="owner">${renderOwner(m.ownerColor, m.owner)}</div>
+        </div>
+      `;
+      el.addEventListener('click', () => openProfile(i));
+      membersList.appendChild(el);
+    });
+
+    function openProfile(i) {
+      const m = members[i];
+      document.getElementById('profileCard').innerHTML = `
+        <div class="p-name">${m.name}</div>
+        <div class="p-nick">@${m.nick}</div>
+        <div class="p-role-label">Должность</div>
+        <div class="p-owner">${renderOwner(m.ownerColor, m.owner)}</div>
+        <div class="p-info">${m.info || ''}</div>
+        <div class="p-balance"><img src="img/хк.png" alt="ХК" /> ${formatShort(m.balance)} ХК</div>
+      `;
+      showScreen('profile');
+    }
+
+    /* ===== Магазин ===== */
+    const marketList = document.getElementById('marketList');
+    items.forEach((item, i) => {
+      const img = Array.isArray(item.images) ? item.images[0] : item.images;
+      const afford = currentUser && currentUser.balance >= item.price;
+      const el = document.createElement('div');
+      el.className = 'product';
+      el.innerHTML = `
+        <img class="product-img" src="${img}" alt="${item.title}" />
+        <div class="product-body">
+          <div class="product-title">${item.title}</div>
+          <div class="product-desc">${item.desc}</div>
+          <div class="product-price"><img src="img/хк.png" alt="ХК" /> ${formatShort(item.price)}</div>
+          <div class="product-status ${afford ? 'ok' : 'no'}">${afford ? 'Хватает' : 'Недостаточно'}</div>
+        </div>
+      `;
+      el.addEventListener('click', () => openItem(i));
+      marketList.appendChild(el);
+    });
+
+    function openItem(i) {
+      const item = items[i];
+      const img = Array.isArray(item.images) ? item.images[0] : item.images;
+      const afford = currentUser && currentUser.balance >= item.price;
+      document.getElementById('itemCard').innerHTML = `
+        <img src="${img}" alt="${item.title}" style="width:100%;height:200px;object-fit:cover;border-radius:22px;margin-bottom:16px;" />
+        <div class="p-name">${item.title}</div>
+        <div class="p-info">${item.desc}</div>
+        <div class="product-price" style="margin-top:14px;"><img src="img/хк.png" alt="ХК" /> ${formatShort(item.price)}</div>
+        <div class="product-status ${afford ? 'ok' : 'no'}" style="margin-top:6px;font-size:13px;">${afford ? 'Хватает на предмет' : 'Недостаточно средств'}</div>
+        <a class="btn owner" href="${OWNER_URL}" target="_blank" rel="noopener">СВЯЗАТЬСЯ С ВЛАДЕЛЬЦЕМ</a>
+      `;
+      showScreen('itemPage');
+    }
+
+    /* ===== Навигация ===== */
+    document.getElementById('openMembers').addEventListener('click', () => showScreen('members'));
+    document.getElementById('openMarket').addEventListener('click', () => showScreen('market'));
+    document.getElementById('openBank').addEventListener('click', () => showScreen('bank'));
+
+    document.querySelectorAll('[data-back]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.back;
+        showScreen(target, target !== 'home');
+      });
+    });
+
+    glassHeader.addEventListener('click', () => {
+      showScreen('home', false);
+    });
+
+    /* ===== Свайп назад ===== */
+    let touchStartX = 0;
+    document.addEventListener('touchstart', e => {
+      touchStartX = e.touches[0].clientX;
+    }, { passive: true });
+
+    document.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (dx > 80) {
+        if (screens.profile.classList.contains('active')) showScreen('members');
+        else if (screens.itemPage.classList.contains('active')) showScreen('market');
+        else if (screens.members.classList.contains('active') || screens.market.classList.contains('active') || screens.bank.classList.contains('active')) showScreen('home', false);
+      }
+    }, { passive: true });
+  </script>
+
+</body>
+</html>
