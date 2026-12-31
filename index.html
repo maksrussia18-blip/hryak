@@ -17,6 +17,10 @@
   />
 
   <style>
+    /* ============================================================
+       ГЛОБАЛЬНЫЕ ПЕРЕМЕННЫЕ
+       Меняй здесь, если хочешь изменить тему/размеры глобально
+       ============================================================ */
     :root {
       --bg: #08080c;
       --text: #ffffff;
@@ -56,7 +60,10 @@
       overflow: hidden;
     }
 
-    /* ===== Фон ===== */
+    /* ============================================================
+       ФОН
+       Картинка: img/фон.png
+       ============================================================ */
     .bg-image {
       position: fixed;
       inset: 0;
@@ -82,7 +89,9 @@
       100% { transform: scale(1.06) translate3d(0,-1.5%,0); }
     }
 
-    /* ===== Телефонная колонка ===== */
+    /* ============================================================
+       ТЕЛЕФОННАЯ КОЛОНКА ПО ЦЕНТРУ
+       ============================================================ */
     .phone {
       position: relative;
       z-index: 1;
@@ -95,7 +104,9 @@
       margin: 0 auto;
     }
 
-    /* ===== Liquid Glass шапка ===== */
+    /* ============================================================
+       LIQUID GLASS ШАПКА
+       ============================================================ */
     .glass-header {
       position: absolute;
       top: calc(var(--safe-top) + 14px);
@@ -124,72 +135,51 @@
     .gh-left { display: flex; align-items: center; gap: 10px; }
     .gh-logo { width: 38px; height: 38px; object-fit: contain; }
     .gh-title {
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: -.02em;
+      font-size: 24px; font-weight: 900; letter-spacing: -.02em;
       background: linear-gradient(100deg,#ffb37a 0%,#ff8a4c 38%,#b8a6ff 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
     }
     .gh-balance {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 16px;
-      font-weight: 900;
-      color: #ffcc66;
+      display: flex; align-items: center; gap: 6px;
+      font-size: 16px; font-weight: 900; color: #ffcc66;
     }
     .gh-balance img { width: 22px; height: 22px; }
 
-    /* ===== Экраны ===== */
-    .screens {
-      position: relative;
-      z-index: 1;
-      flex: 1;
-      overflow: hidden;
-    }
+    /* ============================================================
+       ЭКРАНЫ
+       ============================================================ */
+    .screens { position: relative; z-index: 1; flex: 1; overflow: hidden; }
 
     .screen {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column;
       padding: 24px 22px calc(var(--safe-bottom) + 40px);
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
       transition: transform .42s cubic-bezier(.4,0,.2,1), opacity .42s ease;
     }
     .screen::-webkit-scrollbar { display: none; }
 
-    #login, #home, #members, #market, #bank, #profile, #itemPage {
-      transform: translateX(100%);
-      opacity: 0;
+    #login, #home, #members, #market, #bank, #profile, #itemPage, #inventory, #casino {
+      transform: translateX(100%); opacity: 0;
     }
-    #login.active, #home.active, #members.active, #market.active, #bank.active, #profile.active, #itemPage.active {
-      transform: translateX(0);
-      opacity: 1;
+    #login.active, #home.active, #members.active, #market.active, #bank.active, #profile.active, #itemPage.active, #inventory.active, #casino.active {
+      transform: translateX(0); opacity: 1;
     }
 
     #home { background: transparent; }
 
-    #members::before,
-    #market::before,
-    #bank::before,
-    #profile::before,
-    #itemPage::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
+    /* Цветные передние фоны для каждого экрана */
+    #members::before, #market::before, #bank::before, #profile::before,
+    #itemPage::before, #inventory::before, #casino::before {
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
     }
-
     #members::before { background: linear-gradient(180deg, rgba(90,95,110,.32) 0%, rgba(8,8,12,0) 65%); }
     #market::before  { background: linear-gradient(180deg, rgba(90,70,160,.28) 0%, rgba(8,8,12,0) 65%); }
     #profile::before { background: linear-gradient(180deg, rgba(70,80,110,.35) 0%, rgba(8,8,12,0) 65%); }
     #itemPage::before{ background: linear-gradient(180deg, rgba(100,70,150,.35) 0%, rgba(8,8,12,0) 65%); }
+    #inventory::before{ background: linear-gradient(180deg, rgba(40,120,120,.28) 0%, rgba(8,8,12,0) 65%); }
+    #casino::before  { background: linear-gradient(180deg, rgba(150,60,120,.30) 0%, rgba(8,8,12,0) 65%); }
 
     #bank::before {
       background:
@@ -199,67 +189,47 @@
         linear-gradient(180deg, rgba(20,90,55,.32) 0%, rgba(8,8,12,0) 70%);
     }
 
-    /* ===== Логин ===== */
+    /* ============================================================
+       ЭКРАН ЛОГИНА
+       ============================================================ */
     #login {
       background: radial-gradient(120% 80% at 50% 0%, #1a1426 0%, #08080c 60%);
       justify-content: center;
     }
     .login-box { display: flex; flex-direction: column; gap: 14px; width: 100%; }
     .login-title {
-      font-size: 44px;
-      font-weight: 900;
-      line-height: .95;
-      letter-spacing: -.03em;
+      font-size: 44px; font-weight: 900; line-height: .95; letter-spacing: -.03em;
       background: linear-gradient(100deg,#ffb37a 0%,#ff8a4c 38%,#b8a6ff 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
       margin-bottom: 4px;
     }
     .login-sub {
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: .14em;
-      color: var(--muted);
-      text-transform: uppercase;
-      margin-bottom: 18px;
+      font-size: 13px; font-weight: 700; letter-spacing: .14em;
+      color: var(--muted); text-transform: uppercase; margin-bottom: 18px;
     }
     .field {
-      width: 100%;
-      padding: 16px 18px;
-      border-radius: 22px;
-      border: 1px solid rgba(255,255,255,.1);
-      background: rgba(255,255,255,.05);
-      color: #fff;
-      font-family: inherit;
-      font-size: 16px;
-      font-weight: 600;
-      outline: none;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      width: 100%; padding: 16px 18px; border-radius: 22px;
+      border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.05);
+      color: #fff; font-family: inherit; font-size: 16px; font-weight: 600;
+      outline: none; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
       corner-shape: squircle;
     }
     .field::placeholder { color: rgba(255,255,255,.35); }
     .field:focus { border-color: rgba(255,180,120,.5); }
     .login-error { font-size: 13px; color: #ff6b6b; font-weight: 600; min-height: 18px; }
 
-    /* ===== Главная ===== */
+    /* ============================================================
+       ГЛАВНАЯ
+       ============================================================ */
     .hero {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      margin-top: 14vh;
-      margin-bottom: 26px;
-      opacity: 0;
-      transform: translateY(16px);
+      display: flex; align-items: center; gap: 16px;
+      margin-top: 10vh; margin-bottom: 18px;
+      opacity: 0; transform: translateY(16px);
       animation: fadeUp .9s cubic-bezier(.2,.7,.2,1) .2s forwards;
     }
     .hero-img {
-      width: 92px;
-      height: 92px;
-      object-fit: contain;
-      flex-shrink: 0;
+      width: 92px; height: 92px; object-fit: contain; flex-shrink: 0;
       transform: rotate(-6deg);
       filter: drop-shadow(0 12px 24px rgba(0,0,0,.45));
       animation: floaty 4.5s ease-in-out infinite;
@@ -270,47 +240,37 @@
     }
     .hero-text { transform: rotate(-4deg); transform-origin: left center; }
     .hero-title {
-      font-size: 56px;
-      line-height: .92;
-      font-weight: 900;
-      letter-spacing: -.03em;
+      font-size: 56px; line-height: .92; font-weight: 900; letter-spacing: -.03em;
       background: linear-gradient(100deg,#ffb37a 0%,#ff8a4c 38%,#b8a6ff 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
       white-space: nowrap;
-      animation: shimmer 5s ease-in-out infinite;
-      background-size: 200% 100%;
+      animation: shimmer 5s ease-in-out infinite; background-size: 200% 100%;
     }
-    @keyframes shimmer {
-      0%,100% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
+    @keyframes shimmer { 0%,100%{background-position:0% 50%} 50%{background-position:100% 50%} }
+
+    .who {
+      display: flex; align-items: center; gap: 10px;
+      padding: 10px 14px; margin-bottom: 16px;
+      border-radius: 20px; background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      font-size: 14px; font-weight: 700; color: var(--muted);
+      corner-shape: squircle; width: fit-content;
     }
+    .who b { color: #fff; font-weight: 900; }
+    .who .who-nick { color: #ffcc66; font-weight: 800; }
 
     .home-balance {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 20px 12px 54px;
-      margin-bottom: 22px;
-      border-radius: 22px;
-      background: rgba(255,204,102,.12);
+      position: relative; display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 20px 12px 54px; margin-bottom: 22px;
+      border-radius: 22px; background: rgba(255,204,102,.12);
       border: 1px solid rgba(255,204,102,.25);
-      font-size: 18px;
-      font-weight: 900;
-      color: #ffcc66;
-      corner-shape: squircle;
-      width: fit-content;
-      min-height: 52px;
+      font-size: 18px; font-weight: 900; color: #ffcc66;
+      corner-shape: squircle; width: fit-content; min-height: 52px;
     }
     .home-balance .coin {
-      position: absolute;
-      left: -14px;
-      top: 50%;
-      width: 62px;
-      height: 62px;
+      position: absolute; left: -14px; top: 50%;
+      width: 62px; height: 62px;
       transform: translateY(-50%) rotate(-12deg);
       filter: drop-shadow(0 8px 18px rgba(0,0,0,.4));
       animation: coinFloat 3.5s ease-in-out infinite;
@@ -320,365 +280,394 @@
       50% { transform: translateY(-62%) rotate(-8deg); }
     }
 
-    /* ===== Кнопки ===== */
+    /* ============================================================
+       КНОПКИ
+       ============================================================ */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      width: 100%;
-      padding: 18px 20px;
-      border-radius: var(--radius);
-      border: none;
-      font-family: inherit;
-      font-size: 17px;
-      font-weight: 900;
-      letter-spacing: .04em;
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%; padding: 18px 20px;
+      border-radius: var(--radius); border: none;
+      font-family: inherit; font-size: 17px; font-weight: 900; letter-spacing: .04em;
       color: #0a0a0f;
       background: linear-gradient(135deg,#ffb37a 0%,#ff8a4c 50%,#b8a6ff 100%);
       box-shadow: 0 10px 30px rgba(255,138,76,.28), inset 0 1px 0 rgba(255,255,255,.45), inset 0 -2px 6px rgba(0,0,0,.15);
-      cursor: pointer;
-      corner-shape: squircle;
+      cursor: pointer; corner-shape: squircle;
       transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
       text-decoration: none;
     }
     .btn:active { transform: scale(.97); filter: brightness(.95); box-shadow: 0 6px 18px rgba(255,138,76,.22); }
     .btn.ghost {
-      background: rgba(255,255,255,.06);
-      color: var(--text);
-      border: 1px solid rgba(255,255,255,.08);
-      box-shadow: none;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: rgba(255,255,255,.06); color: var(--text);
+      border: 1px solid rgba(255,255,255,.08); box-shadow: none;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       margin-top: 14px;
     }
     .btn.small { padding: 14px 16px; font-size: 15px; border-radius: 22px; }
-    .btn.green {
-      background: linear-gradient(135deg,#4ade80 0%,#22c55e 100%);
-      color: #052e16;
-    }
+    .btn.green { background: linear-gradient(135deg,#4ade80 0%,#22c55e 100%); color: #052e16; }
     .btn.owner {
-      width: auto;
-      padding: 10px 16px;
-      font-size: 13px;
-      border-radius: 18px;
-      margin: 16px auto 0;
-      display: flex;
-      background: rgba(255,255,255,.06);
-      color: var(--text);
-      border: 1px solid rgba(255,255,255,.1);
-      box-shadow: none;
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      width: auto; padding: 10px 16px; font-size: 13px; border-radius: 18px;
+      margin: 16px auto 0; display: flex;
+      background: rgba(255,255,255,.06); color: var(--text);
+      border: 1px solid rgba(255,255,255,.1); box-shadow: none;
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
     }
     .btn.owner:active { transform: scale(.96); }
+    .btn.gold { background: linear-gradient(135deg,#ffd36b 0%,#ff9d1c 100%); color: #2b1600; }
 
-    /* ===== Заголовки ===== */
+    /* ============================================================
+       ЗАГОЛОВКИ ЭКРАНОВ
+       ============================================================ */
     .screen-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-top: 82px;
-      margin-bottom: 22px;
+      display: flex; align-items: center; justify-content: space-between;
+      margin-top: 82px; margin-bottom: 22px;
     }
-    .screen-header h2 {
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: -.01em;
-    }
+    .screen-header h2 { font-size: 24px; font-weight: 900; letter-spacing: -.01em; }
     .back-btn {
-      padding: 10px 16px;
-      border-radius: 18px;
-      background: rgba(255,255,255,.08);
-      border: 1px solid rgba(255,255,255,.1);
-      color: #fff;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      corner-shape: squircle;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      padding: 10px 16px; border-radius: 18px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.1);
+      color: #fff; font-family: inherit; font-size: 14px; font-weight: 700;
+      cursor: pointer; corner-shape: squircle;
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     }
     .back-btn:active { transform: scale(.95); }
 
-    /* ===== Участники ===== */
+    /* ============================================================
+       УЧАСТНИКИ
+       ============================================================ */
     .member {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 20px;
-      margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px; margin-bottom: 14px;
       border-radius: var(--radius);
       background: rgba(255,255,255,.045);
       border: 1px solid rgba(255,255,255,.06);
-      backdrop-filter: blur(14px) saturate(140%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
       box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05), inset 0 -3px 12px rgba(0,0,0,.3);
       corner-shape: squircle;
       transition: transform .18s ease, background .18s ease;
       cursor: pointer;
     }
     .member:active { transform: scale(.985); background: rgba(255,255,255,.07); }
-    .member .name {
-      font-size: 24px;
-      font-weight: 900;
-      letter-spacing: -.01em;
-    }
+    .member .name { font-size: 24px; font-weight: 900; letter-spacing: -.01em; }
     .member .meta { text-align: right; }
     .member .role-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 2px;
+      font-size: 10px; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 2px;
     }
-    .member .owner {
-      font-size: 15px;
-      font-weight: 900;
-      line-height: 1.2;
-    }
+    .member .owner { font-size: 15px; font-weight: 900; line-height: 1.2; }
 
     .grad-text {
       display: inline-block;
-      -webkit-background-clip: text;
-      background-clip: text;
-      -webkit-text-fill-color: transparent;
-      color: transparent;
+      -webkit-background-clip: text; background-clip: text;
+      -webkit-text-fill-color: transparent; color: transparent;
     }
 
-    /* ===== Профиль ===== */
+    /* ============================================================
+       ПРОФИЛЬ
+       ============================================================ */
     .profile-card {
-      padding: 26px 22px;
-      border-radius: var(--radius);
+      padding: 26px 22px; border-radius: var(--radius);
       background: rgba(255,255,255,.045);
       border: 1px solid rgba(255,255,255,.06);
-      backdrop-filter: blur(18px) saturate(150%);
-      -webkit-backdrop-filter: blur(18px) saturate(150%);
+      backdrop-filter: blur(18px) saturate(150%); -webkit-backdrop-filter: blur(18px) saturate(150%);
       box-shadow: 0 14px 44px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.06);
       corner-shape: squircle;
     }
-    .profile-card .p-name {
-      font-size: 34px;
-      font-weight: 900;
-      margin-bottom: 4px;
-      letter-spacing: -.02em;
-    }
-    .profile-card .p-nick {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--muted);
-      margin-bottom: 12px;
-    }
+    .profile-card .p-name { font-size: 34px; font-weight: 900; margin-bottom: 4px; letter-spacing: -.02em; }
+    .profile-card .p-nick { font-size: 14px; font-weight: 700; color: var(--muted); margin-bottom: 12px; }
     .profile-card .p-role-label {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: .14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 2px;
+      font-size: 10px; font-weight: 700; letter-spacing: .14em;
+      text-transform: uppercase; color: var(--muted); margin-bottom: 2px;
     }
-    .profile-card .p-owner {
-      font-size: 20px;
-      font-weight: 900;
-      line-height: 1.2;
-    }
+    .profile-card .p-owner { font-size: 20px; font-weight: 900; line-height: 1.2; }
     .profile-card .p-info {
-      margin-top: 16px;
-      font-size: 14px;
-      line-height: 1.5;
-      color: var(--muted);
-      font-weight: 500;
+      margin-top: 16px; font-size: 14px; line-height: 1.5;
+      color: var(--muted); font-weight: 500;
     }
     .profile-card .p-balance {
-      margin-top: 18px;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 14px;
-      border-radius: 16px;
-      background: rgba(255,204,102,.12);
-      border: 1px solid rgba(255,204,102,.25);
-      font-size: 15px;
-      font-weight: 900;
-      color: #ffcc66;
+      margin-top: 18px; display: inline-flex; align-items: center; gap: 8px;
+      padding: 10px 14px; border-radius: 16px;
+      background: rgba(255,204,102,.12); border: 1px solid rgba(255,204,102,.25);
+      font-size: 15px; font-weight: 900; color: #ffcc66;
     }
     .profile-card .p-balance img { width: 18px; height: 18px; }
 
-    /* ===== Магазин ===== */
+    .profile-inv {
+      margin-top: 18px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px;
+    }
+    .profile-inv .pi {
+      padding: 8px; border-radius: 14px;
+      background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.06);
+      font-size: 10px; font-weight: 700; text-align: center;
+      corner-shape: squircle;
+    }
+    .profile-inv .pi img { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 10px; display: block; margin-bottom: 4px; }
+
+    /* ============================================================
+       МАГАЗИН
+       ============================================================ */
+    .market-top { display: flex; gap: 8px; margin-bottom: 14px; }
+    .chip {
+      padding: 8px 14px; border-radius: 16px;
+      background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.08);
+      color: var(--muted); font-family: inherit; font-size: 13px; font-weight: 700;
+      cursor: pointer; corner-shape: squircle;
+    }
+    .chip.active { color: #fff; background: rgba(255,255,255,.12); }
+
     .market-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      align-items: stretch;
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px; align-items: stretch;
     }
     .product {
-      display: flex;
-      flex-direction: column;
+      position: relative;
+      display: flex; flex-direction: column;
       border-radius: 26px;
       background: rgba(255,255,255,.045);
       border: 1px solid rgba(255,255,255,.06);
-      backdrop-filter: blur(14px) saturate(140%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
       box-shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.05);
-      corner-shape: squircle;
-      overflow: hidden;
-      cursor: pointer;
+      corner-shape: squircle; overflow: hidden; cursor: pointer;
       transition: transform .18s ease, background .18s ease;
     }
     .product:active { transform: scale(.97); background: rgba(255,255,255,.07); }
+
+    /* Свечение по бокам от цвета товара */
+    .product::before, .product::after {
+      content: ""; position: absolute; top: 10%; bottom: 10%; width: 18px;
+      filter: blur(14px); opacity: .6; pointer-events: none; z-index: 0;
+    }
+    .product::before { left: -6px; background: var(--glow-l, transparent); }
+    .product::after { right: -6px; background: var(--glow-r, transparent); }
+
     .product-img {
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      object-fit: cover;
-      background: rgba(255,255,255,.06);
-      display: block;
+      width: 100%; aspect-ratio: 1 / 1; object-fit: contain;
+      background: transparent; display: block; position: relative; z-index: 1;
+      padding: 8px;
     }
-    .product-body {
-      padding: 12px 12px 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      flex: 1;
-    }
-    .product-title {
-      font-size: 15px;
-      font-weight: 900;
-      line-height: 1.15;
-      word-break: break-word;
-    }
-    .product-desc {
-      font-size: 11.5px;
-      color: var(--muted);
-      font-weight: 500;
-      line-height: 1.35;
-      word-break: break-word;
-    }
+    .product-body { padding: 12px 12px 14px; display: flex; flex-direction: column; gap: 4px; flex: 1; position: relative; z-index: 1; }
+    .product-title { font-size: 15px; font-weight: 900; line-height: 1.15; word-break: break-word; }
+    .product-desc { font-size: 11.5px; color: var(--muted); font-weight: 500; line-height: 1.35; word-break: break-word; }
     .product-price {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 15px;
-      font-weight: 900;
-      color: #ffcc66;
-      margin-top: auto;
-      padding-top: 6px;
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 15px; font-weight: 900; color: #ffcc66;
+      margin-top: auto; padding-top: 6px;
     }
     .product-price img { width: 16px; height: 16px; }
-    .product-status {
-      font-size: 11px;
-      font-weight: 800;
-      margin-top: 2px;
-    }
+    .product-status { font-size: 11px; font-weight: 800; margin-top: 2px; }
     .product-status.ok { color: #4ade80; }
     .product-status.no { color: #ff6b6b; }
+    .badge {
+      display: inline-block; margin-top: 2px; padding: 2px 6px;
+      font-size: 9px; font-weight: 900; letter-spacing: .1em; text-transform: uppercase;
+      border-radius: 6px; background: rgba(255,204,102,.18); color: #ffcc66;
+    }
+    .badge.virtual { background: rgba(138,123,255,.18); color: #b8a6ff; }
+    .badge.limited { background: rgba(255,107,107,.18); color: #ff6b6b; }
 
     .item-wrap { animation: iosOpen .38s cubic-bezier(.2,.8,.2,1) forwards; }
 
-    /* ===== Банк ===== */
+    .gallery {
+      display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+      margin-bottom: 16px; padding-bottom: 4px;
+    }
+    .gallery::-webkit-scrollbar { display: none; }
+    .gallery img {
+      width: 100%; flex-shrink: 0; height: 200px; object-fit: contain;
+      border-radius: 22px; scroll-snap-align: center; cursor: zoom-in;
+      background: transparent; padding: 8px;
+    }
+    .dots { display: flex; gap: 6px; justify-content: center; margin-bottom: 16px; }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.2); }
+    .dot.active { background: #fff; }
+
+    .lightbox {
+      position: fixed; inset: 0; z-index: 100;
+      background: rgba(0,0,0,.92);
+      display: none; align-items: center; justify-content: center;
+      padding: 20px; cursor: zoom-out;
+    }
+    .lightbox.visible { display: flex; }
+    .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 18px; pointer-events: none; }
+
+    /* ============================================================
+       БАНК
+       ============================================================ */
     .bank-hero {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 36px 20px 30px;
-      margin-bottom: 18px;
-      border-radius: var(--radius);
-      background: rgba(34,197,94,.10);
-      border: 1px solid rgba(34,197,94,.28);
-      corner-shape: squircle;
-      text-align: center;
-      animation: bankPulse 4s ease-in-out infinite;
-      overflow: hidden;
+      position: relative; display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 36px 20px 30px; margin-bottom: 18px;
+      border-radius: var(--radius); background: rgba(34,197,94,.10);
+      border: 1px solid rgba(34,197,94,.28); corner-shape: squircle;
+      text-align: center; animation: bankPulse 4s ease-in-out infinite; overflow: hidden;
     }
     @keyframes bankPulse {
       0%,100% { box-shadow: 0 0 0 rgba(34,197,94,0), inset 0 1px 0 rgba(255,255,255,.06); }
       50% { box-shadow: 0 0 40px rgba(34,197,94,.18), inset 0 1px 0 rgba(255,255,255,.06); }
     }
     .bank-hero .bb-label {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: .18em;
-      text-transform: uppercase;
-      color: rgba(255,255,255,.6);
-      margin-bottom: 12px;
+      font-size: 11px; font-weight: 700; letter-spacing: .18em;
+      text-transform: uppercase; color: rgba(255,255,255,.6); margin-bottom: 12px;
     }
-    .bank-balance-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 16px;
-    }
+    .bank-balance-row { display: flex; align-items: center; justify-content: center; gap: 16px; }
     .bank-balance-row .coin-big {
-      width: 72px;
-      height: 72px;
-      object-fit: contain;
+      width: 72px; height: 72px; object-fit: contain;
       filter: drop-shadow(0 12px 24px rgba(0,0,0,.45));
-      animation: coinBigFloat 4s ease-in-out infinite;
-      flex-shrink: 0;
+      animation: coinBigFloat 4s ease-in-out infinite; flex-shrink: 0;
     }
     @keyframes coinBigFloat {
       0%,100% { transform: translateY(0) rotate(-6deg); }
       50% { transform: translateY(-8px) rotate(-2deg); }
     }
     .bank-balance-row .bb-num {
-      font-size: 72px;
-      font-weight: 900;
-      line-height: .95;
-      letter-spacing: -.03em;
-      color: #4ade80;
-      word-break: break-all;
-      max-width: 200px;
+      font-size: 72px; font-weight: 900; line-height: .95;
+      letter-spacing: -.03em; color: #4ade80;
+      word-break: break-all; max-width: 200px;
     }
     .bank-balance-row .bb-num.small { font-size: 48px; }
     .bank-balance-row .bb-num.tiny { font-size: 32px; }
     .bank-hero .bb-currency {
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: .18em;
-      color: rgba(74,222,128,.85);
-      margin-top: 8px;
+      font-size: 15px; font-weight: 900; letter-spacing: .18em;
+      color: rgba(74,222,128,.85); margin-top: 8px;
     }
     .bank-rate {
-      padding: 16px;
-      margin-bottom: 16px;
-      border-radius: 22px;
-      background: rgba(255,255,255,.045);
-      border: 1px solid rgba(255,255,255,.06);
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--muted);
-      corner-shape: squircle;
-      text-align: center;
+      padding: 16px; margin-bottom: 16px; border-radius: 22px;
+      background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.06);
+      font-size: 14px; font-weight: 600; color: var(--muted);
+      corner-shape: squircle; text-align: center;
     }
     .bank-rate b { color: #4ade80; font-weight: 900; }
     .bank-note {
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: var(--muted);
-      font-weight: 500;
-      text-align: center;
-      margin-top: 12px;
+      font-size: 12.5px; line-height: 1.5; color: var(--muted);
+      font-weight: 500; text-align: center; margin-top: 12px;
     }
 
-    /* ===== Подсказки ===== */
-    .hint {
-      margin-top: 22px;
-      padding: 14px 16px;
-      border-radius: 20px;
-      background: rgba(255,255,255,.04);
-      border: 1px dashed rgba(255,255,255,.12);
-      font-size: 12.5px;
-      line-height: 1.45;
-      color: var(--muted);
-      font-weight: 500;
+    /* ============================================================
+       ИНВЕНТАРЬ
+       ============================================================ */
+    .inv-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px;
+    }
+    .inv-item {
+      position: relative;
+      border-radius: 26px; overflow: hidden;
+      background: rgba(255,255,255,.045); border: 1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%);
+      corner-shape: squircle; cursor: pointer;
+      transition: transform .18s ease;
+    }
+    .inv-item:active { transform: scale(.97); }
+    .inv-item::before, .inv-item::after {
+      content: ""; position: absolute; top: 10%; bottom: 10%; width: 18px;
+      filter: blur(14px); opacity: .6; pointer-events: none; z-index: 0;
+    }
+    .inv-item::before { left: -6px; background: var(--glow-l, transparent); }
+    .inv-item::after { right: -6px; background: var(--glow-r, transparent); }
+    .inv-item img {
+      width: 100%; aspect-ratio: 1 / 1; object-fit: contain; display: block;
+      padding: 8px; position: relative; z-index: 1;
+    }
+    .inv-body { padding: 10px 12px 14px; position: relative; z-index: 1; }
+    .inv-title { font-size: 14px; font-weight: 900; }
+    .inv-meta { font-size: 11px; color: var(--muted); font-weight: 600; margin-top: 2px; }
+
+    /* ============================================================
+       КАЗИНО
+       ============================================================ */
+    .casino-balance {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 16px 22px; margin-bottom: 18px;
+      border-radius: 26px;
+      background: rgba(255,204,102,.10);
+      border: 1px solid rgba(255,204,102,.25);
       corner-shape: squircle;
+      font-size: 22px; font-weight: 900; color: #ffcc66;
+    }
+    .casino-balance img { width: 28px; height: 28px; }
+    .casino-balance .cb-label {
+      font-size: 11px; font-weight: 700; letter-spacing: .16em;
+      text-transform: uppercase; color: var(--muted);
+    }
+
+    .slot-machine {
+      display: flex; flex-direction: column; align-items: center; gap: 18px;
+      padding: 26px 18px; margin-bottom: 18px;
+      border-radius: var(--radius);
+      background: rgba(150,60,120,.12);
+      border: 1px solid rgba(255,138,76,.25);
+      corner-shape: squircle;
+      box-shadow: 0 14px 44px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.06);
+    }
+    .reels { display: flex; gap: 12px; perspective: 600px; }
+    .reel {
+      width: 92px; height: 112px; border-radius: 22px;
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden; corner-shape: squircle;
+      box-shadow: inset 0 0 0 1px rgba(0,0,0,.25), inset 0 -6px 18px rgba(0,0,0,.35);
+      transform-style: preserve-3d;
+    }
+    .reel img { width: 76px; height: 76px; object-fit: contain; }
+    .reel.spin img { animation: reelSpin .09s linear infinite; }
+    @keyframes reelSpin {
+      0% { transform: translateY(-14px) rotateX(30deg) scale(1.06); opacity: .55; }
+      50% { transform: translateY(14px) rotateX(-30deg) scale(.94); opacity: 1; }
+      100% { transform: translateY(-14px) rotateX(30deg) scale(1.06); opacity: .55; }
+    }
+    .reel.win-glow {
+      box-shadow: 0 0 24px rgba(74,222,128,.65), inset 0 0 0 1px rgba(74,222,128,.5);
+    }
+
+    .bet-box {
+      display: flex; align-items: center; justify-content: center; gap: 14px;
+      padding: 14px 18px; border-radius: 26px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      corner-shape: squircle;
+    }
+    .bet-box img { width: 44px; height: 44px; object-fit: contain; }
+    .bet-num { font-size: 38px; font-weight: 900; letter-spacing: -.02em; color: #ffcc66; }
+
+    .slot-controls { display: flex; gap: 10px; width: 100%; }
+    .slot-controls .btn { padding: 14px 12px; font-size: 15px; }
+    .slot-result { min-height: 24px; font-size: 14px; font-weight: 800; text-align: center; }
+    .slot-result.win { color: #4ade80; }
+    .slot-result.lose { color: #ff6b6b; }
+    .slot-note { font-size: 12px; color: var(--muted); text-align: center; font-weight: 500; line-height: 1.45; }
+
+    /* ============================================================
+       РЕКЛАМА НА ГЛАВНОЙ
+       ============================================================ */
+    .promo-row { margin-top: 30px; }
+    .promo-card {
+      display: flex; gap: 12px; align-items: center;
+      padding: 14px; margin-bottom: 12px;
+      border-radius: 24px;
+      background: rgba(255,255,255,.045);
+      border: 1px solid rgba(255,255,255,.06);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      corner-shape: squircle;
+    }
+    .promo-card img { width: 56px; height: 56px; object-fit: contain; border-radius: 14px; flex-shrink: 0; }
+    .promo-body { flex: 1; }
+    .promo-title { font-size: 15px; font-weight: 900; margin-bottom: 2px; }
+    .promo-text { font-size: 12px; color: var(--muted); font-weight: 500; line-height: 1.4; }
+
+    /* ============================================================
+       ПОДСКАЗКИ
+       ============================================================ */
+    .hint {
+      margin-top: 22px; padding: 14px 16px; border-radius: 20px;
+      background: rgba(255,255,255,.04); border: 1px dashed rgba(255,255,255,.12);
+      font-size: 12.5px; line-height: 1.45; color: var(--muted);
+      font-weight: 500; corner-shape: squircle;
     }
     .hint b { color: #fff; font-weight: 800; }
 
-    /* ===== iOS-эффект ===== */
+    /* ============================================================
+       АНИМАЦИИ
+       ============================================================ */
     @keyframes iosOpen {
       0% { opacity: 0; transform: scale(.88) translateY(20px); border-radius: 34px; }
       100% { opacity: 1; transform: scale(1) translateY(0); border-radius: 0; }
@@ -688,9 +677,35 @@
 
     @keyframes fadeUp { to { opacity: 1; transform: translateY(0); } }
 
-    @media (min-width: 500px) {
-      .phone { max-width: var(--app-max); }
+    /* Появление экранов: мягче и глубже */
+    @keyframes screenIn {
+      0%   { opacity: 0; transform: translateX(26px) scale(0.985); filter: blur(6px); }
+      100% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); }
     }
+    .screen.active {
+      animation: screenIn .5s cubic-bezier(.22,.7,.25,1) both;
+    }
+
+    /* Карточки «дышат» */
+    @keyframes cardBreath {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-2px); }
+    }
+    .member, .product, .inv-item, .promo-card {
+      animation: cardBreath 5s ease-in-out infinite;
+    }
+
+    /* Анимация счётчика баланса */
+    .balance-pop {
+      animation: balancePop .45s cubic-bezier(.2,.8,.2,1);
+    }
+    @keyframes balancePop {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.12); color: #fff; }
+      100% { transform: scale(1); }
+    }
+
+    @media (min-width: 500px) { .phone { max-width: var(--app-max); } }
   </style>
 </head>
 <body>
@@ -699,7 +714,9 @@
     <div class="bg-image"></div>
 
     <div class="phone">
-      <!-- Liquid Glass шапка -->
+      <!-- ============================================================
+           LIQUID GLASS ШАПКА
+           ============================================================ -->
       <div class="glass-header" id="glassHeader">
         <div class="gh-left">
           <img class="gh-logo" src="img/хряк.png" alt="ХРЯК" />
@@ -712,7 +729,9 @@
       </div>
 
       <div class="screens">
-        <!-- ЛОГИН -->
+        <!-- ============================================================
+             ЭКРАН ЛОГИНА
+             ============================================================ -->
         <section class="screen active" id="login">
           <div class="login-box">
             <div class="login-title">ХРЯК</div>
@@ -726,11 +745,17 @@
           </div>
         </section>
 
-        <!-- ГЛАВНАЯ -->
+        <!-- ============================================================
+             ГЛАВНАЯ
+             ============================================================ -->
         <section class="screen" id="home">
           <div class="hero">
             <img class="hero-img" src="img/хряк.png" alt="ХРЯК" />
             <div class="hero-text"><div class="hero-title">ХРЯК</div></div>
+          </div>
+
+          <div class="who" id="who">
+            Вы вошли как <b id="whoName">—</b> <span class="who-nick" id="whoNick"></span>
           </div>
 
           <div class="home-balance">
@@ -739,8 +764,12 @@
           </div>
 
           <button class="btn" id="openMembers" type="button">УЧАСТНИКИ</button>
+          <button class="btn ghost" id="openInventory" type="button">ИНВЕНТАРЬ</button>
           <button class="btn ghost" id="openMarket" type="button">МАГАЗИН</button>
+          <button class="btn ghost" id="openCasino" type="button">КАЗИНО СЛОТЫ</button>
           <button class="btn ghost" id="openBank" type="button">ХРЯК БАНК</button>
+
+          <div class="promo-row" id="promoRow"></div>
 
           <div class="hint">
             <b>Подсказка:</b> назад — свайп вправо или тап по шапке. Выйти из аккаунта — кнопка ниже.
@@ -748,19 +777,21 @@
           <button class="btn ghost small" id="logoutBtn" type="button" style="margin-top:10px;">ВЫЙТИ ИЗ АККАУНТА</button>
         </section>
 
-        <!-- УЧАСТНИКИ -->
+        <!-- ============================================================
+             УЧАСТНИКИ
+             ============================================================ -->
         <section class="screen" id="members">
           <div class="screen-header">
             <h2>Участники</h2>
             <button class="back-btn" data-back="home" type="button">Назад</button>
           </div>
           <div id="membersList"></div>
-          <div class="hint">
-            <b>Подсказка:</b> нажми на участника, чтобы открыть его профиль.
-          </div>
+          <div class="hint"><b>Подсказка:</b> нажми на участника, чтобы открыть его профиль.</div>
         </section>
 
-        <!-- ПРОФИЛЬ -->
+        <!-- ============================================================
+             ПРОФИЛЬ
+             ============================================================ -->
         <section class="screen" id="profile">
           <div class="screen-header">
             <h2>Профиль</h2>
@@ -769,19 +800,39 @@
           <div class="profile-wrap"><div class="profile-card" id="profileCard"></div></div>
         </section>
 
-        <!-- МАГАЗИН -->
+        <!-- ============================================================
+             ИНВЕНТАРЬ
+             ============================================================ -->
+        <section class="screen" id="inventory">
+          <div class="screen-header">
+            <h2>Инвентарь</h2>
+            <button class="back-btn" data-back="home" type="button">Назад</button>
+          </div>
+          <div id="invList" class="inv-grid"></div>
+          <a class="btn owner" href="https://max.ru/u/f9LHodD0cOIlVvAVqjGqDtYb6D9aUvsd3F3Tl3Hsry83RNMwDJaNxude4D0" target="_blank" rel="noopener" style="margin-top:18px;">СВЯЗАТЬСЯ С АДМИНИСТРАТОРОМ — ПРОДАТЬ ПРЕДМЕТ</a>
+          <div class="hint"><b>Подсказка:</b> здесь лежат все твои предметы. Чтобы продать предмет — напиши администратору.</div>
+        </section>
+
+        <!-- ============================================================
+             МАГАЗИН
+             ============================================================ -->
         <section class="screen" id="market">
           <div class="screen-header">
             <h2>Магазин</h2>
             <button class="back-btn" data-back="home" type="button">Назад</button>
           </div>
-          <div class="market-grid" id="marketList"></div>
-          <div class="hint">
-            <b>Подсказка:</b> хочешь продать свой предмет — напиши владельцу, он добавит его в магазин.
+          <div class="market-top">
+            <button class="chip active" id="sortAll" type="button">Все</button>
+            <button class="chip" id="sortAsc" type="button">Сначала дешёвые</button>
+            <button class="chip" id="sortDesc" type="button">Сначала дорогие</button>
           </div>
+          <div class="market-grid" id="marketList"></div>
+          <div class="hint"><b>Подсказка:</b> хочешь продать свой предмет — напиши владельцу, он добавит его в магазин.</div>
         </section>
 
-        <!-- ТОВАР -->
+        <!-- ============================================================
+             ТОВАР
+             ============================================================ -->
         <section class="screen" id="itemPage">
           <div class="screen-header">
             <h2>Товар</h2>
@@ -790,7 +841,55 @@
           <div class="item-wrap"><div class="profile-card" id="itemCard"></div></div>
         </section>
 
-        <!-- БАНК -->
+        <!-- ============================================================
+             КАЗИНО
+             ============================================================ -->
+        <section class="screen" id="casino">
+          <div class="screen-header">
+            <h2>Казино слоты</h2>
+            <button class="back-btn" data-back="home" type="button">Назад</button>
+          </div>
+
+          <div class="casino-balance">
+            <img src="img/свинка.png" alt="Свинки" />
+            <div>
+              <div class="cb-label">Баланс свинок</div>
+              <div><span id="pigsBalance">0</span></div>
+            </div>
+          </div>
+
+          <div class="slot-machine">
+            <div class="reels">
+              <div class="reel"><img id="reel1" src="img/slot1.png" alt="" /></div>
+              <div class="reel"><img id="reel2" src="img/slot2.png" alt="" /></div>
+              <div class="reel"><img id="reel3" src="img/slot3.png" alt="" /></div>
+            </div>
+
+            <div class="slot-result" id="slotResult"></div>
+
+            <div class="bet-box">
+              <img src="img/свинка.png" alt="Свинки" />
+              <div class="bet-num" id="betValue">10</div>
+            </div>
+
+            <div class="slot-controls">
+              <button class="btn ghost" id="betMinus" type="button">−</button>
+              <button class="btn gold" id="spinBtn" type="button">КРУТИТЬ</button>
+              <button class="btn ghost" id="betPlus" type="button">+</button>
+            </div>
+
+            <div class="slot-note">
+              Ставка в свинках. Шанс выигрыша очень низкий. <br/>
+              Перевод свинок — только через владельца (в целях безопасности).
+            </div>
+          </div>
+
+          <a class="btn owner" href="https://max.ru/u/f9LHodD0cOIlVvAVqjGqDtYb6D9aUvsd3F3Tl3Hsry83RNMwDJaNxude4D0" target="_blank" rel="noopener">СВЯЗАТЬСЯ С ВЛАДЕЛЬЦЕМ</a>
+        </section>
+
+        <!-- ============================================================
+             БАНК
+             ============================================================ -->
         <section class="screen" id="bank">
           <div class="screen-header">
             <h2>ХРЯК БАНК</h2>
@@ -806,30 +905,38 @@
             <div class="bb-currency">ХРЯК КОИНС</div>
           </div>
 
-          <div class="bank-rate">
-            Курс: <b>1 ₽ = 0,50 ХК</b>
-          </div>
+          <div class="bank-rate">Курс: <b>1 ₽ = 0,50 ХК</b></div>
 
           <a class="btn owner green" href="https://max.ru/u/f9LHodD0cOIlVvAVqjGqDtYb6D9aUvsd3F3Tl3Hsry83RNMwDJaNxude4D0" target="_blank" rel="noopener">СВЯЗАТЬСЯ С ВЛАДЕЛЬЦЕМ</a>
 
-          <div class="bank-note">
-            Пополнение ХК — только через владельца. Напиши ему в MAX, укажи сумму в рублях и ник.
-          </div>
+          <div class="bank-note">Пополнение ХК — только через владельца. Напиши ему в MAX, укажи сумму в рублях и ник.</div>
         </section>
       </div>
     </div>
   </div>
 
+  <div class="lightbox" id="lightbox">
+    <img id="lightboxImg" src="" alt="" />
+  </div>
+
   <script>
     /* ============================================================
-       УЧАСТНИКИ
-       nick       — уникальный логин (регистрозависимый)
-       password   — пароль (скрыт)
-       name       — имя
-       owner      — статус (красится ownerColor)
-       ownerColor — цвет или CSS-градиент для статуса
-       info       — описание
-       balance    — ХК (стартует с 0, меняется только в коде)
+       ДАННЫЕ УЧАСТНИКОВ
+       ------------------------------------------------------------
+       Меняй здесь, чтобы добавить/изменить/удалить участника.
+
+       Поля:
+         nick       — уникальный логин (регистрозависимый)
+         password   — пароль (в интерфейсе не показывается)
+         name       — имя в карточке и профиле
+         owner      — статус (текст)
+         ownerColor — цвет статуса: "#ffaa00" или "linear-gradient(...)"
+         info       — описание в профиле
+         balance    — баланс ХК (старт 0, меняется только в коде)
+         pigs       — свинки для казино (старт 0, перевод только владельцем)
+         inventory  — список предметов. Каждый элемент может быть:
+                      • строкой  "Подарок ХРЯК" (если такой товар есть в items)
+                      • объектом { title, image, limited, glowL, glowR }
        ============================================================ */
     const members = [
       {
@@ -838,8 +945,24 @@
         name: "Максим",
         owner: "Владелец",
         ownerColor: "linear-gradient(135deg,#ffaa00 0%,#ff7300 100%)",
-        info: "Максим Шумилов, проживает: Ижевск, Берша 32",
-        balance: 0
+        info: "Максим Шумилов, проживает: Ижевск, Берша 26",
+        balance: 100000,
+        pigs: 10000000,
+        inventory: [
+          
+        {
+        title: "Хряковик",
+        desc: "Тестовый предмет",
+        price: 1000000,
+        images: ["img/хряк.png"],
+        virtual: false,
+        limited: false,
+        stock: "inf",
+        glowL: "rgba(255,180,120,0.55)",
+        glowR: "rgba(184,166,255,0.55)"
+      }
+    
+    ]
       },
       {
         nick: "mars",
@@ -848,7 +971,9 @@
         owner: "Владелец",
         ownerColor: "linear-gradient(135deg,#ffaa00 0%,#ff7300 100%)",
         info: "Марсель Нуриев, проживает: Ижевск, Берша 32",
-        balance: 0
+        balance: 0,
+        pigs: 0,
+        inventory: []
       },
       {
         nick: "misha",
@@ -857,25 +982,77 @@
         owner: "Владелец",
         ownerColor: "linear-gradient(135deg,#ffaa00 0%,#ff7300 100%)",
         info: "Миша Липин, проживает: Ижевск, Берша 32",
-        balance: 0
+        balance: 0,
+        pigs: 0,
+        inventory: []
       }
     ];
 
     /* ============================================================
-       ТОВАРЫ
+       ТОВАРЫ В МАГАЗИНЕ
+       ------------------------------------------------------------
+       Добавляй новые товары, копируя блок { ... } перед ];
+
+       Поля:
+         title   — название
+         desc    — описание
+         price   — цена в ХК
+         images  — путь к картинке или массив путей
+         virtual — true: виртуальный предмет (в инвентарь)
+         limited — true: лимитированный (NFT-подобный)
+         stock   — число оставшихся или "inf" (безлимит)
+         glowL   — цвет свечения слева (CSS-цвет)
+         glowR   — цвет свечения справа (CSS-цвет)
        ============================================================ */
     const items = [
       {
         title: "Тест",
         desc: "Тестовый предмет",
         price: 1000000,
-        images: ["img/хряк.png"]
+        images: ["img/хряк.png"],
+        virtual: false,
+        limited: false,
+        stock: "inf",
+        glowL: "rgba(255,180,120,0.55)",
+        glowR: "rgba(184,166,255,0.55)"
+      },
+      {
+        title: "j",
+        desc: "Всего 10 штук",
+        price: 5000,
+        images: ["img/tow.png"],
+        virtual: true,
+        limited: true,
+        stock: 10,
+        glowL: "rgba(255,107,107,0.55)",
+        glowR: "rgba(255,204,102,0.55)"
       }
     ];
 
+    /* ============================================================
+       РЕКЛАМА / ПОСТЫ НА ГЛАВНОЙ
+       ------------------------------------------------------------
+       Добавляй посты, копируя блок { ... } перед ];
+
+       Поля:
+         title — заголовок
+         text  — текст
+         image — путь к картинке (img/реклама1.png и т.д.)
+       ============================================================ */
+    const promos = [
+      {
+        title: "Обновление 1.1",
+        text: "Добавлены слоты, инвентарь и свинки.",
+        image: "img/хряк.png"
+      }
+    ];
+
+    /* Ссылка «Связаться с владельцем/администратором» — меняй на свою */
     const OWNER_URL = "https://max.ru/u/f9LHodD0cOIlVvAVqjGqDtYb6D9aUvsd3F3Tl3Hsry83RNMwDJaNxude4D0";
 
-    /* ===== Запреты зума/выделения ===== */
+    /* ============================================================
+       ЗАПРЕТЫ ЗУМА / ВЫДЕЛЕНИЯ
+       ============================================================ */
     document.addEventListener('gesturestart', e => e.preventDefault());
     document.addEventListener('gesturechange', e => e.preventDefault());
     document.addEventListener('gestureend', e => e.preventDefault());
@@ -901,7 +1078,9 @@
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') e.preventDefault();
     });
 
-    /* ===== Элементы ===== */
+    /* ============================================================
+       ЭЛЕМЕНТЫ И СОСТОЯНИЕ
+       ============================================================ */
     const screens = {
       login: document.getElementById('login'),
       home: document.getElementById('home'),
@@ -909,11 +1088,16 @@
       market: document.getElementById('market'),
       bank: document.getElementById('bank'),
       profile: document.getElementById('profile'),
-      itemPage: document.getElementById('itemPage')
+      itemPage: document.getElementById('itemPage'),
+      inventory: document.getElementById('inventory'),
+      casino: document.getElementById('casino')
     };
     const glassHeader = document.getElementById('glassHeader');
 
     let currentUser = null;
+    let marketSort = 'all';
+    let casinoBet = 10;
+    const WIN_CHANCE = 0.06; // шанс выигрыша в казино (0.06 = 6%)
 
     function showScreen(name, showHeader = true) {
       Object.values(screens).forEach(s => s.classList.remove('active'));
@@ -921,24 +1105,38 @@
       glassHeader.classList.toggle('visible', showHeader);
     }
 
-    /* ===== Сокращение чисел ===== */
+    /* ============================================================
+       ФОРМАТИРОВАНИЕ ЧИСЕЛ (1000 → 1K и т.д.)
+       ============================================================ */
     const SUFFIXES = ["", "K", "M", "B", "T", "Qa", "Qi", "Sx", "Sp", "Oc"];
     function formatShort(n) {
       if (n < 1000) return String(n);
-      let tier = 0;
-      let value = n;
-      while (value >= 1000 && tier < SUFFIXES.length - 1) {
-        value /= 1000;
-        tier++;
-      }
+      let tier = 0, value = n;
+      while (value >= 1000 && tier < SUFFIXES.length - 1) { value /= 1000; tier++; }
       const rounded = value >= 100 ? Math.round(value) : (value >= 10 ? Math.round(value * 10) / 10 : Math.round(value * 100) / 100);
       return rounded + SUFFIXES[tier];
     }
 
+    /* ============================================================
+       ОБНОВЛЕНИЕ БАЛАНСОВ
+       ============================================================ */
     function updateBalances() {
       if (!currentUser) return;
-      document.getElementById('headerBalance').textContent = formatShort(currentUser.balance);
-      document.getElementById('homeBalance').textContent = formatShort(currentUser.balance);
+
+      const setNum = (el, text) => {
+        if (!el) return;
+        el.textContent = text;
+        el.classList.remove('balance-pop');
+        void el.offsetWidth;
+        el.classList.add('balance-pop');
+      };
+
+      setNum(document.getElementById('headerBalance'), formatShort(currentUser.balance));
+      setNum(document.getElementById('homeBalance'), formatShort(currentUser.balance));
+      setNum(document.getElementById('pigsBalance'), formatShort(currentUser.pigs || 0));
+
+      document.getElementById('whoName').textContent = currentUser.name;
+      document.getElementById('whoNick').textContent = '@' + currentUser.nick;
 
       const bankEl = document.getElementById('bankBalance');
       bankEl.textContent = String(currentUser.balance);
@@ -948,21 +1146,24 @@
       else if (String(currentUser.balance).length > 6) numEl.classList.add('small');
     }
 
-    /* ===== Логин (ник строго регистрозависимый) ===== */
+    /* ============================================================
+       ЛОГИН
+       ============================================================ */
     document.getElementById('loginBtn').addEventListener('click', () => {
       const nick = document.getElementById('loginNick').value.trim();
       const pass = document.getElementById('loginPass').value;
       const err = document.getElementById('loginError');
 
       const user = members.find(m => m.nick === nick && m.password === pass);
-
-      if (!user) {
-        err.textContent = 'Неверный ник или пароль';
-        return;
-      }
+      if (!user) { err.textContent = 'Неверный ник или пароль'; return; }
       err.textContent = '';
       currentUser = user;
+      if (!currentUser.inventory) currentUser.inventory = [];
+      if (typeof currentUser.pigs !== 'number') currentUser.pigs = 0;
       updateBalances();
+      renderMarket();
+      renderInventory();
+      renderPromos();
       showScreen('home', false);
     });
 
@@ -973,14 +1174,13 @@
       showScreen('login', false);
     });
 
-    /* ===== Участники ===== */
+    /* ============================================================
+       УЧАСТНИКИ
+       ============================================================ */
     const membersList = document.getElementById('membersList');
-
     function renderOwner(color, text) {
       const isGrad = color && color.includes('gradient');
-      if (isGrad) {
-        return `<span class="grad-text" style="background-image:${color};">${text}</span>`;
-      }
+      if (isGrad) return `<span class="grad-text" style="background-image:${color};">${text}</span>`;
       return `<span style="color:${color || '#ffaa00'};">${text}</span>`;
     }
 
@@ -998,8 +1198,43 @@
       membersList.appendChild(el);
     });
 
+    /* ============================================================
+       НОРМАЛИЗАЦИЯ ПРЕДМЕТА ИНВЕНТАРЯ
+       Строка → ищем в items; объект → берём поля напрямую
+       ============================================================ */
+    function normalizeInvItem(entry) {
+      if (typeof entry === "string") {
+        const src = items.find(it => it.title === entry);
+        return {
+          title: entry,
+          image: src && src.images ? (Array.isArray(src.images) ? src.images[0] : src.images) : "img/хряк.png",
+          limited: !!(src && src.limited),
+          virtual: !!(src && src.virtual),
+          glowL: (src && src.glowL) || "transparent",
+          glowR: (src && src.glowR) || "transparent"
+        };
+      }
+      return {
+        title: entry.title || "Предмет",
+        image: entry.image || "img/хряк.png",
+        limited: !!entry.limited,
+        virtual: entry.virtual !== false,
+        glowL: entry.glowL || "transparent",
+        glowR: entry.glowR || "transparent"
+      };
+    }
+
+    /* ============================================================
+       ПРОФИЛЬ
+       ============================================================ */
     function openProfile(i) {
       const m = members[i];
+      const inv = (m.inventory || []).map(normalizeInvItem);
+      const invHtml = inv.length
+        ? `<div class="profile-inv">${inv.map(it => `
+            <div class="pi"><img src="${it.image}" alt="" />${it.title}</div>
+          `).join('')}</div>`
+        : '';
       document.getElementById('profileCard').innerHTML = `
         <div class="p-name">${m.name}</div>
         <div class="p-nick">@${m.nick}</div>
@@ -1007,49 +1242,219 @@
         <div class="p-owner">${renderOwner(m.ownerColor, m.owner)}</div>
         <div class="p-info">${m.info || ''}</div>
         <div class="p-balance"><img src="img/хк.png" alt="ХК" /> ${formatShort(m.balance)} ХК</div>
+        ${invHtml}
       `;
       showScreen('profile');
     }
 
-    /* ===== Магазин ===== */
+    /* ============================================================
+       МАГАЗИН
+       ============================================================ */
     const marketList = document.getElementById('marketList');
-    items.forEach((item, i) => {
-      const img = Array.isArray(item.images) ? item.images[0] : item.images;
-      const afford = currentUser && currentUser.balance >= item.price;
-      const el = document.createElement('div');
-      el.className = 'product';
-      el.innerHTML = `
-        <img class="product-img" src="${img}" alt="${item.title}" />
-        <div class="product-body">
-          <div class="product-title">${item.title}</div>
-          <div class="product-desc">${item.desc}</div>
-          <div class="product-price"><img src="img/хк.png" alt="ХК" /> ${formatShort(item.price)}</div>
-          <div class="product-status ${afford ? 'ok' : 'no'}">${afford ? 'Хватает' : 'Недостаточно'}</div>
-        </div>
-      `;
-      el.addEventListener('click', () => openItem(i));
-      marketList.appendChild(el);
-    });
+
+    function renderMarket() {
+      marketList.innerHTML = '';
+      let sorted = [...items];
+      if (marketSort === 'asc') sorted.sort((a, b) => a.price - b.price);
+      else if (marketSort === 'desc') sorted.sort((a, b) => b.price - a.price);
+
+      sorted.forEach(item => {
+        const img = Array.isArray(item.images) ? item.images[0] : item.images;
+        const el = document.createElement('div');
+        el.className = 'product';
+        el.style.setProperty('--glow-l', item.glowL || 'transparent');
+        el.style.setProperty('--glow-r', item.glowR || 'transparent');
+        el.innerHTML = `
+          <img class="product-img" src="${img}" alt="${item.title}" />
+          <div class="product-body">
+            <div class="product-title">${item.title}</div>
+            <div class="product-desc">${item.desc}</div>
+            <div class="product-price"><img src="img/хк.png" alt="ХК" /> ${formatShort(item.price)}</div>
+            ${item.limited ? `<div class="badge limited">Лимит</div>` : ''}
+            ${item.virtual ? `<div class="badge virtual">Виртуальный</div>` : ''}
+          </div>
+        `;
+        el.addEventListener('click', () => openItem(items.indexOf(item)));
+        marketList.appendChild(el);
+      });
+    }
+
+    document.getElementById('sortAll').addEventListener('click', () => { marketSort = 'all'; setActiveSort('sortAll'); renderMarket(); });
+    document.getElementById('sortAsc').addEventListener('click', () => { marketSort = 'asc'; setActiveSort('sortAsc'); renderMarket(); });
+    document.getElementById('sortDesc').addEventListener('click', () => { marketSort = 'desc'; setActiveSort('sortDesc'); renderMarket(); });
+    function setActiveSort(id) {
+      ['sortAll','sortAsc','sortDesc'].forEach(x => document.getElementById(x).classList.toggle('active', x === id));
+    }
 
     function openItem(i) {
       const item = items[i];
-      const img = Array.isArray(item.images) ? item.images[0] : item.images;
-      const afford = currentUser && currentUser.balance >= item.price;
+      const imgs = Array.isArray(item.images) ? item.images : [item.images];
+      const soldOut = typeof item.stock === "number" && item.stock <= 0;
+      const stockText = item.stock === "inf" ? "Безлимит" : `Осталось: ${item.stock}`;
+
+      const gallery = imgs.map(src => `<img src="${src}" alt="" />`).join('');
+      const dots = imgs.length > 1
+        ? `<div class="dots">${imgs.map((_, k) => `<div class="dot ${k===0?'active':''}"></div>`).join('')}</div>`
+        : '';
+
       document.getElementById('itemCard').innerHTML = `
-        <img src="${img}" alt="${item.title}" style="width:100%;height:200px;object-fit:cover;border-radius:22px;margin-bottom:16px;" />
+        <div class="gallery" id="itemGallery">${gallery}</div>
+        ${dots}
         <div class="p-name">${item.title}</div>
         <div class="p-info">${item.desc}</div>
         <div class="product-price" style="margin-top:14px;"><img src="img/хк.png" alt="ХК" /> ${formatShort(item.price)}</div>
-        <div class="product-status ${afford ? 'ok' : 'no'}" style="margin-top:6px;font-size:13px;">${afford ? 'Хватает на предмет' : 'Недостаточно средств'}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:4px;">${stockText}</div>
+        ${item.limited ? `<div class="badge limited">Лимит</div>` : ''}
+        ${item.virtual ? `<div class="badge virtual">Виртуальный</div>` : ''}
+        ${soldOut ? `<div class="product-status no" style="margin-top:6px;font-size:13px;">Распродано</div>` : ''}
         <a class="btn owner" href="${OWNER_URL}" target="_blank" rel="noopener">СВЯЗАТЬСЯ С ВЛАДЕЛЬЦЕМ</a>
       `;
+
+      const gal = document.getElementById('itemGallery');
+      if (gal && imgs.length > 1) {
+        gal.addEventListener('scroll', () => {
+          const idx = Math.round(gal.scrollLeft / gal.clientWidth);
+          document.querySelectorAll('#itemCard .dot').forEach((d, k) => d.classList.toggle('active', k === idx));
+        });
+      }
+      gal && gal.querySelectorAll('img').forEach(img => {
+        img.addEventListener('click', () => openLightbox(img.src));
+      });
+
       showScreen('itemPage');
     }
 
-    /* ===== Навигация ===== */
+    /* ============================================================
+       ЛАЙТБОКС
+       ============================================================ */
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightbox.classList.add('visible');
+    }
+    lightbox.addEventListener('click', () => lightbox.classList.remove('visible'));
+
+    /* ============================================================
+       ИНВЕНТАРЬ
+       ============================================================ */
+    const invList = document.getElementById('invList');
+
+    function renderInventory() {
+      invList.innerHTML = '';
+      const inv = (currentUser && currentUser.inventory) || [];
+
+      if (!inv.length) {
+        invList.innerHTML = `<div class="hint" style="grid-column:1/-1;">Инвентарь пуст. Купи предмет у владельца или попроси выдать вручную.</div>`;
+        return;
+      }
+
+      inv.forEach(entry => {
+        const it = normalizeInvItem(entry);
+        const el = document.createElement('div');
+        el.className = 'inv-item';
+        el.style.setProperty('--glow-l', it.glowL);
+        el.style.setProperty('--glow-r', it.glowR);
+        el.innerHTML = `
+          <img src="${it.image}" alt="" />
+          <div class="inv-body">
+            <div class="inv-title">${it.title}</div>
+            <div class="inv-meta">${it.virtual ? 'Виртуальный' : 'Предмет'}</div>
+            ${it.limited ? `<div class="badge limited">Лимит</div>` : ''}
+          </div>
+        `;
+        invList.appendChild(el);
+      });
+    }
+
+    /* ============================================================
+       КАЗИНО
+       ============================================================ */
+    const slotResult = document.getElementById('slotResult');
+    const betValue = document.getElementById('betValue');
+    const reels = [
+      document.getElementById('reel1'),
+      document.getElementById('reel2'),
+      document.getElementById('reel3')
+    ];
+    const reelWraps = reels.map(r => r.parentElement);
+    const slotImages = ["img/slot1.png", "img/slot2.png", "img/slot3.png", "img/slot4.png", "img/slot5.png"];
+
+    function setBet(v) {
+      casinoBet = Math.max(10, Math.min(1000000, v));
+      betValue.textContent = formatShort(casinoBet);
+    }
+
+    document.getElementById('betMinus').addEventListener('click', () => setBet(Math.floor(casinoBet / 2)));
+    document.getElementById('betPlus').addEventListener('click', () => setBet(casinoBet * 2));
+
+    document.getElementById('spinBtn').addEventListener('click', () => {
+      if (!currentUser) return;
+      if ((currentUser.pigs || 0) < casinoBet) {
+        slotResult.textContent = "Недостаточно свинок";
+        slotResult.className = "slot-result lose";
+        return;
+      }
+
+      currentUser.pigs -= casinoBet;
+      updateBalances();
+
+      slotResult.textContent = "";
+      slotResult.className = "slot-result";
+      reelWraps.forEach(w => w.classList.add('spin'));
+
+      const win = Math.random() < WIN_CHANCE;
+      let finalImgs;
+      if (win) {
+        const same = slotImages[Math.floor(Math.random() * slotImages.length)];
+        finalImgs = [same, same, same];
+      } else {
+        finalImgs = [0, 1, 2].map(() => slotImages[Math.floor(Math.random() * slotImages.length)]);
+      }
+
+      setTimeout(() => {
+        reels.forEach((r, k) => r.src = finalImgs[k]);
+        reelWraps.forEach(w => w.classList.remove('spin'));
+
+        if (win) {
+          const prize = casinoBet * 3;
+          currentUser.pigs += prize;
+          updateBalances();
+          slotResult.textContent = `ПОБЕДА! +${formatShort(prize)} свинок`;
+          slotResult.className = "slot-result win";
+          reelWraps.forEach(w => w.classList.add('win-glow'));
+          setTimeout(() => reelWraps.forEach(w => w.classList.remove('win-glow')), 1400);
+        } else {
+          slotResult.textContent = `Мимо. −${formatShort(casinoBet)} свинок`;
+          slotResult.className = "slot-result lose";
+        }
+      }, 900);
+    });
+
+    /* ============================================================
+       РЕКЛАМА
+       ============================================================ */
+    const promoRow = document.getElementById('promoRow');
+    function renderPromos() {
+      promoRow.innerHTML = promos.map(p => `
+        <div class="promo-card">
+          <img src="${p.image}" alt="" />
+          <div class="promo-body">
+            <div class="promo-title">${p.title}</div>
+            <div class="promo-text">${p.text}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    /* ============================================================
+       НАВИГАЦИЯ
+       ============================================================ */
     document.getElementById('openMembers').addEventListener('click', () => showScreen('members'));
-    document.getElementById('openMarket').addEventListener('click', () => showScreen('market'));
+    document.getElementById('openMarket').addEventListener('click', () => { renderMarket(); showScreen('market'); });
     document.getElementById('openBank').addEventListener('click', () => showScreen('bank'));
+    document.getElementById('openInventory').addEventListener('click', () => { renderInventory(); showScreen('inventory'); });
+    document.getElementById('openCasino').addEventListener('click', () => showScreen('casino'));
 
     document.querySelectorAll('[data-back]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -1058,24 +1463,37 @@
       });
     });
 
-    glassHeader.addEventListener('click', () => {
-      showScreen('home', false);
-    });
+    glassHeader.addEventListener('click', () => showScreen('home', false));
 
-    /* ===== Свайп назад ===== */
+    /* ============================================================
+       СВАЙП НАЗАД
+       ============================================================ */
     let touchStartX = 0;
-    document.addEventListener('touchstart', e => {
-      touchStartX = e.touches[0].clientX;
-    }, { passive: true });
+    document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
 
     document.addEventListener('touchend', e => {
       const dx = e.changedTouches[0].clientX - touchStartX;
       if (dx > 80) {
         if (screens.profile.classList.contains('active')) showScreen('members');
         else if (screens.itemPage.classList.contains('active')) showScreen('market');
-        else if (screens.members.classList.contains('active') || screens.market.classList.contains('active') || screens.bank.classList.contains('active')) showScreen('home', false);
+        else if (screens.inventory.classList.contains('active') || screens.casino.classList.contains('active') || screens.members.classList.contains('active') || screens.market.classList.contains('active') || screens.bank.classList.contains('active')) showScreen('home', false);
       }
     }, { passive: true });
+
+    /* Мягкий parallax для hero при скролле главной */
+    const homeScreen = document.getElementById('home');
+    const heroImg = document.querySelector('.hero-img');
+    const heroTitle = document.querySelector('.hero-title');
+
+    homeScreen.addEventListener('scroll', () => {
+      const y = homeScreen.scrollTop;
+      if (heroImg) heroImg.style.transform = `rotate(-6deg) translateY(${y * 0.08}px)`;
+      if (heroTitle) heroTitle.style.transform = `rotate(-4deg) translateY(${y * 0.05}px)`;
+    }, { passive: true });
+
+    /* Начальный рендер */
+    renderMarket();
+    renderPromos();
   </script>
 
 </body>
